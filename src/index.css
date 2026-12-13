@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scoped 3D Player Stage (ported cleanly from pack engine/player.css) */
+.video-stage {
+  position: absolute;
+  overflow: hidden;
+  background: #000000;
+  transform-origin: top left;
+  font-family: "Plus Jakarta Sans", "Arial Black", "Segoe UI Black", system-ui, sans-serif;
+  border-radius: 12px;
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+}
+
+.video-stage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-layers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.video-stage .legenda {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: calc(var(--pos-legenda, 0.68) * 100%);
+  text-align: center;
+  font-size: calc(var(--u) * 62 * var(--tam-legenda, 1));
+  line-height: 1.12;
+  font-weight: 900;
+  color: #ffffff;
+  -webkit-text-stroke: calc(var(--u) * 9) #000000;
+  paint-order: stroke fill;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 6) rgba(0, 0, 0, 0.35));
+}
+
+.video-stage .legenda span {
+  display: inline-block;
+}
+
+.video-stage .legenda span.ativa {
+  color: var(--destaque, #ffffff);
+}
+
+.video-stage .texto {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  text-align: center;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.08;
+  -webkit-text-stroke: calc(var(--u) * 8) #000000;
+  paint-order: stroke fill;
+  transform-origin: center;
+  filter: drop-shadow(0 calc(var(--u) * 5) calc(var(--u) * 7) rgba(0, 0, 0, 0.35));
+}
+
+.video-stage .texto.titulo {
+  top: 6%;
+  font-size: calc(var(--u) * 58);
+}
+
+.video-stage .texto.destaque {
+  top: 16%;
+  font-size: calc(var(--u) * 64);
+  color: #ffd60a;
+}
+
+.video-stage .texto.pergunta {
+  top: 11%;
+  font-size: calc(var(--u) * 50);
+  background: #ffd60a;
+  color: #111111;
+  -webkit-text-stroke: 0;
+  border-radius: calc(var(--u) * 30);
+  padding: calc(var(--u) * 24) calc(var(--u) * 30);
+  left: 10%;
+  right: 10%;
+  box-shadow: 0 calc(var(--u) * 10) 0 rgba(0, 0, 0, 0.35);
+  filter: none;
+}
+
+.video-stage .texto.rodape {
+  top: 74%;
+  font-size: calc(var(--u) * 44);
+}
+
+.video-stage .elemento {
+  position: absolute;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+}
+
+.video-stage .elemento svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 calc(var(--u) * 6) calc(var(--u) * 6) rgba(0, 0, 0, 0.3));
+}
+
+.video-stage .elemento.etiqueta {
+  gap: calc(var(--u) * 14);
+  white-space: nowrap;
+  background: #ffffff;
+  color: #111111;
+  border: calc(var(--u) * 6) solid #111111;
+  border-radius: 999px;
+  padding: calc(var(--u) * 14) calc(var(--u) * 34) calc(var(--u) * 14) calc(var(--u) * 22);
+  font-weight: 900;
+  box-shadow: 0 calc(var(--u) * 8) 0 rgba(0, 0, 0, 0.3);
+}
+
+.video-stage .elemento.etiqueta .ponto {
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  border: calc(var(--u) * 5) solid #111111;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.video-fx {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: #ffffff;
+  pointer-events: none;
+}

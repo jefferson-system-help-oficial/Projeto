@@ -1,0 +1,6 @@
+{
+  "name": "Estúdio 3D IA — Gerador de Vídeos Explicativos",
+  "description": "Cole um prompt de um lado e gere vídeos explicativos 3D com IA, roteiro viral, narração em voz natural, legendas sincronizadas e animações Three.js do outro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
